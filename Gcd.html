@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Euclidean Algorithm GCD Visualizer</title>
+<style>
+  body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin:0;
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    min-height: 100vh;
+    padding: 20px 0;
+  }
+  header{
+    background: rgba(255,255,255,0.95);
+    color:#0f766e;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,0.1);
+  }
+  header h1{ margin:0 0 10px 0; }
+  .container{
+    max-width:900px;
+    margin:30px auto;
+    background: rgba(255,255,255,0.98);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.2);
+  }
+  input{
+    padding:14px 18px;
+    width:200px;
+    font-size:16px;
+    margin:8px 10px 8px 0;
+    border:2px solid #ccfbf1;
+    border-radius:10px;
+    outline:none;
+  }
+  input:focus{
+    border-color:#0f766e;
+  }
+  button{
+    padding:14px 22px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background: linear-gradient(135deg,#0f766e 0%, #14b8a6 100%);
+    color:white;
+    font-weight:600;
+    margin:8px 8px 8px 0;
+  }
+  #output{
+    margin-top:25px;
+    background:#f0fdfa;
+    padding:25px;
+    border-radius:15px;
+    white-space:pre-line;
+    font-family:'Courier New', monospace;
+    border:2px solid #99f6e4;
+    min-height:150px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Euclidean Algorithm – GCD Visualizer</h1>
+  <p>Find GCD using Euclid's Theorem</p>
+</header>
+
+<div class="container">
+  <h3>Enter Two Numbers:</h3>
+  <input type="number" id="num1" placeholder="First number" />
+  <input type="number" id="num2" placeholder="Second number" />
+
+  <div>
+    <button onclick="findGCD()">Find GCD (Euclidean)</button>
+    <button onclick="clearOutput()" style="background: linear-gradient(135deg,#ef4444 0%, #dc2626 100%);">Clear</button>
+  </div>
+
+  <div id="output">Steps and result will appear here...</div>
+</div>
+
+<script>
+function getNumbers(){
+  const a = parseInt(document.getElementById('num1').value);
+  const b = parseInt(document.getElementById('num2').value);
+
+  if(isNaN(a) || isNaN(b) || a<=0 || b<=0){
+    document.getElementById('output').innerText = 'Please enter two positive numbers.';
+    return null;
+  }
+  return {a, b};
+}
+
+function findGCD(){
+  const nums = getNumbers();
+  if(!nums) return;
+
+  let {a, b} = nums;
+  let steps = `Euclidean Algorithm Steps to find GCD(${a}, ${b}):\n\n`;
+
+  while(b !== 0){
+    let q = Math.floor(a / b);
+    let r = a % b;
+    steps += `${a} = ${b} × ${q} + ${r}\n`;
+    a = b;
+    b = r;
+  }
+
+  steps += `\nGCD = ${a}`;
+  document.getElementById('output').innerText = steps;
+}
+
+function clearOutput(){
+  document.getElementById('num1').value='';
+  document.getElementById('num2').value='';
+  document.getElementById('output').innerText='Steps and result will appear here...';
+}
+</script>
+
+</body>
+</html>
